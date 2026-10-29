@@ -1,14 +1,14 @@
 import { useState } from "react";
-import { useProfile } from "../context/profileContext";
+import useUserProfile from "../hooks/useUserProfile";
 
 function Settings() {
-    const { name, setName, avatar, setAvatar } = useProfile();
+    const { name, avatar, updateAvatar, updateName, removeAvatar } = useUserProfile();
     const [draft, setDraft] = useState(name);
 
     function handleSave(e) {
         e.preventDefault();
         if (!draft.trim()) return;
-        setName(draft.trim());
+        updateName(draft.trim());
     }
 
     function handleAvatarChange(e) {
@@ -23,14 +23,14 @@ function Settings() {
 
         const reader = new FileReader();
         reader.onload = () => {
-            setAvatar(reader.result); // base64-строка
+            updateAvatar(reader.result); // base64-строка
         };
         reader.readAsDataURL(file);
     }
 
-    function resetAvatar() {
-        setAvatar("/images/images.jfif");
-    }
+    // function resetAvatar() {
+    //     setAvatar("/images/images.jfif");
+    // }
 
     return (
         <section>
@@ -43,7 +43,7 @@ function Settings() {
                     <input
                         type="text"
                         value={draft}
-                        onChange={(e) => setDraft(e.target.value)}
+                        onChange={(e) =>  setDraft(e.target.value)}
                         placeholder="Имя профиля"
                     />
                     <button type="submit">Сохранить</button>
@@ -70,7 +70,7 @@ function Settings() {
                     <button
                         type="button"
                         className="avatar-reset-btn"
-                        onClick={resetAvatar}
+                        onClick={removeAvatar}
                     >
                         Сбросить
                     </button>
