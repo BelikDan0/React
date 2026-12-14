@@ -8,6 +8,8 @@ import AboutProject from './pages/AboutProject'
 import Header from "./components/Header"
 // import ProfileCard from "./components/ProfileCard"
 import Home from './pages/Home'
+import Currency from './pages/Currency'
+import Weather from './pages/Weather'
 import Profile from './pages/Profile'
 import Settings from './pages/Settings'
 
@@ -22,6 +24,8 @@ function App() {
           <ProfileProvider>
             <Routes>
               <Route path='/' element={<Home />} />
+              <Route path='/currency' element={<Currency />} />
+              <Route path='/weather' element={<Weather />} />
               <Route path='/profile' element={<Profile />} />
               <Route path='/settings' element={<Settings />} />
               <Route path='/about' element={<AboutProject />} />
