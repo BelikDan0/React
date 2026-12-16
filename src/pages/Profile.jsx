@@ -51,11 +51,16 @@ function Profile(){
             setError("Заполните заголовок и текст поста");
             return;  
         } 
-        const newPost={
-            id: Date.now(),
-            title: title,
-            text: text,
-            author: "Daniil"
+       const newPost = {
+        id: Date.now(),
+        title: title,
+        text: text,
+        author: "Daniil",
+        likes: 0,
+        liked: false,
+        reposts: 0,
+        reposted: false,
+        comments: [],
         };
         setPosts([...posts, newPost]);
 
